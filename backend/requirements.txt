@@ -1,0 +1,28 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-multipart==0.0.6
+aiofiles==23.2.1
+
+# PDF Processing
+pymupdf==1.23.16
+pdfplumber==0.10.0
+
+# OCR
+pytesseract==0.3.10
+pillow==10.2.0
+pdf2image==1.17.0
+
+# Database
+sqlalchemy==2.0.25
+alembic==1.13.1
+
+# HTTP Client for AI APIs
+httpx==0.26.0
+
+# Utilities
+python-dotenv==1.0.0
+
+# Token counting for chunking
+tiktoken==0.7.0
