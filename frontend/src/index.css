@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+  
+  /* Dark mode base */
+  html.dark body {
+    background-color: #111827;
+    color: #f9fafb;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+  
+  html.dark .btn-primary {
+    background-color: #2563eb;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus:ring-primary-500;
+  }
+  
+  html.dark .btn-secondary {
+    background-color: #374151;
+    color: #e5e7eb;
+    border-color: #4b5563;
+  }
+  
+  html.dark .btn-secondary:hover {
+    background-color: #4b5563;
+  }
+  
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-xs {
+    @apply px-2 py-1 text-xs;
+  }
+
+  .input {
+    @apply block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm;
+  }
+  
+  html.dark .input {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  html.dark .input::placeholder {
+    color: #9ca3af;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200;
+  }
+  
+  html.dark .card {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer;
+  }
+  
+  html.dark .sidebar-item {
+    color: #d1d5db;
+  }
+  
+  html.dark .sidebar-item:hover {
+    background-color: #374151;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-primary-50 text-primary-700;
+  }
+  
+  html.dark .sidebar-item.active {
+    background-color: rgba(37, 99, 235, 0.2);
+    color: #60a5fa;
+  }
+}
+
+/* Dark mode overrides */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #111827;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #1f2937;
+}
+
+html.dark .bg-white {
+  background-color: #1f2937;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #111827;
+}
+
+html.dark .border-gray-200 {
+  border-color: #374151;
+}
+
+html.dark .border-gray-300 {
+  border-color: #4b5563;
+}
+
+/* Dark mode text hierarchy - improved contrast levels */
+html.dark .text-gray-900 {
+  color: #f3f4f6; /* Headings - brightest */
+}
+
+html.dark .text-gray-800 {
+  color: #e5e7eb; /* Subheadings */
+}
+
+html.dark .text-gray-700 {
+  color: #d1d5db; /* Body text - primary */
+}
+
+html.dark .text-gray-600 {
+  color: #9ca3af; /* Secondary text */
+}
+
+html.dark .text-gray-500 {
+  color: #6b7280; /* Tertiary/muted text - darkest */
+}
+
+/* Additional text hierarchy helpers */
+html.dark .text-body {
+  color: #d1d5db;
+}
+
+html.dark .text-secondary {
+  color: #9ca3af;
+}
+
+html.dark .text-muted {
+  color: #6b7280;
+}
+
+/* Purple theme dark mode */
+html.dark .bg-purple-100 {
+  background-color: rgba(147, 51, 234, 0.2);
+}
+
+html.dark .text-purple-700 {
+  color: #c084fc;
+}
+
+html.dark .text-purple-600 {
+  color: #a855f7;
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(147, 51, 234, 0.15);
+}
+
+html.dark .border-purple-200 {
+  border-color: rgba(147, 51, 234, 0.3);
+}
+
+html.dark .border-purple-300 {
+  border-color: rgba(147, 51, 234, 0.4);
+}
+
+/* Scrollbar dark mode */
+html.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Summary content dark mode - reduced contrast for easier reading */
+html.dark .summary-content {
+  color: #9ca3af;
+}
+
+html.dark .summary-content h3 {
+  color: #d1d5db;
+}
+
+html.dark .summary-content p {
+  color: #9ca3af;
+}
+
+/* Document summary output - further reduced contrast in dark mode */
+html.dark .summary-output {
+  color: #9ca3af;
+  line-height: 1.7;
+}
+
+html.dark .summary-output h1,
+html.dark .summary-output h2,
+html.dark .summary-output h3 {
+  color: #d1d5db;
+  font-weight: 600;
+}
+
+html.dark .summary-output p {
+  color: #9ca3af;
+  margin-bottom: 1rem;
+}
+
+html.dark .summary-output li {
+  color: #9ca3af;
+}
+
+html.dark .summary-output strong {
+  color: #e5e7eb;
+  font-weight: 600;
+}
+
+/* Info/Alert boxes dark mode */
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.15);
+}
+
+html.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+html.dark .text-blue-800 {
+  color: #93c5fd;
+}
+
+html.dark .text-blue-600 {
+  color: #60a5fa;
+}
+
+/* Dark mode message/alert boxes - improved contrast */
+html.dark .message-box {
+  background-color: rgba(31, 41, 55, 0.8);
+  border-color: #374151;
+}
+
+html.dark .message-box.success {
+  background-color: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+html.dark .message-box.error {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+html.dark .message-box.info {
+  background-color: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+/* Green message box dark mode */
+html.dark .bg-green-50 {
+  background-color: rgba(34, 197, 94, 0.15);
+}
+
+html.dark .border-green-200 {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+html.dark .text-green-800 {
+  color: #86efac;
+}
+
+html.dark .text-green-900 {
+  color: #86efac;
+}
+
+html.dark .text-green-700 {
+  color: #4ade80;
+}
+
+html.dark .text-green-600 {
+  color: #4ade80;
+}
+
+/* Red message box dark mode */
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+html.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+html.dark .text-red-800 {
+  color: #fca5a5;
+}
+
+html.dark .text-red-900 {
+  color: #fca5a5;
+}
+
+html.dark .text-red-700 {
+  color: #f87171;
+}
+
+html.dark .text-red-600 {
+  color: #f87171;
+}
+
+/* Yellow/amber message box dark mode */
+html.dark .bg-yellow-50 {
+  background-color: rgba(245, 158, 11, 0.15);
+}
+
+html.dark .border-yellow-200 {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+html.dark .text-yellow-800 {
+  color: #fcd34d;
+}
+
+html.dark .text-yellow-900 {
+  color: #fcd34d;
+}
+
+/* Chunk highlight dark mode */
+html.dark .bg-green-50\/50 {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+/* Improved chunk highlighting for dark mode */
+html.dark .chunk-highlighted {
+  background-color: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+html.dark .chunk-skipped {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Dark mode transitions for smoother theme switching */
+html.dark * {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+}

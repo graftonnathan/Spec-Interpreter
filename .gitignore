@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+
+# Build files
+dist/
+build/
+*.pyc
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.swp
+
+# Data files
+backend/extracted_images/
+backend/uploads/
+backend/*.db
+backend/*.db.*
